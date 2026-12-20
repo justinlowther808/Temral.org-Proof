@@ -14,15 +14,15 @@ Before any treatment result exists, freeze:
 - retry policy;
 - maximum provider calls;
 - maximum dollars;
-- required provider/account telemetry;
+- required receipt and provider-reported usage fields;
 - disclosure/custody plan.
 
 Recommended sequence:
 1. Run baseline repeatability first.
 2. Admit treatment only if the frozen baseline meets the predeclared stability rule.
-3. Prefer reviewer-controlled provider credentials and account telemetry.
+3. Execute on a TEMRAL-owned provider account under sealed custody. TEMRAL never requests or uses reviewer or customer provider credentials; the reviewer controls the workload, acceptance contract, and publication decision.
 4. Preserve request/result identifiers or cryptographic commitments.
-5. Reconcile provider/account telemetry where available.
+5. Reconcile the receipt against the provider-reported usage record.
 6. Publish `GREEN`, `RED`, `INCONCLUSIVE`, or `PROTOCOL_DEVIATION`.
 
 Classification contract:

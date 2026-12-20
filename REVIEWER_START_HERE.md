@@ -7,8 +7,8 @@ This is the shortest path for a technically qualified reviewer who wants to test
 A serious replication should keep the reviewer in control of the evidence that matters most:
 
 - reviewer-selected workload;
-- reviewer-controlled provider account when practical;
-- reviewer-controlled provider credentials;
+- reviewer-controlled acceptance contract and publication decision;
+- TEMRAL-controlled execution account under sealed custody (see below);
 - predeclared provider and exact model;
 - predeclared acceptance criterion;
 - predeclared cache and retry policy;
@@ -42,10 +42,10 @@ Do not change the frozen acceptance or measurement rules after seeing a treatmen
 
 1. Run the control/baseline first.
 2. Confirm the baseline satisfies the predeclared stability rule.
-3. Run the TEMRAL treatment under the same provider/model boundary.
-4. Preserve provider-reported input/output tokens, cache usage, request count, request identifiers, and account-level telemetry where available.
+3. Run the TEMRAL treatment under the same provider/model boundary, on a TEMRAL-owned execution account under sealed custody. The treatment does not run on a reviewer- or customer-owned provider account.
+4. Preserve the receipt and provider-reported usage record: input/output tokens, cache usage, request count, and request identifiers where the receipt exposes them.
 5. Evaluate the treatment against the frozen acceptance contract.
-6. Reconcile account/provider telemetry where available.
+6. Reconcile the receipt against the provider-reported usage record.
 7. Classify the result.
 
 ## Result classes
@@ -68,7 +68,7 @@ Use `PROTOCOL_DEVIATION` when a material frozen condition changed after treatmen
 
 ## Credential and custody boundary
 
-A reviewer should not give TEMRAL an account password or unrelated account access. Prefer narrowly scoped or temporary provider credentials when supported, and revoke them after the experiment.
+TEMRAL never requests or uses reviewer or customer provider credentials. A protected treatment must not enter a provider account the reviewer or customer can inspect, because provider logs and traces would expose private treatment material. Execution therefore runs on a TEMRAL-owned provider account under sealed custody: the reviewer controls the workload, acceptance contract, and publication decision; TEMRAL controls the credential and execution; the cryptographic receipt replaces log inspection as the audit record.
 
 Public evidence does not need to contain raw credentials, private prompts, private treatment payloads, route credentials, or internal implementation material. Publish cryptographic commitments when raw material should remain private.
 
@@ -81,14 +81,14 @@ A useful public result should state:
 - workload commitment;
 - acceptance contract;
 - cache/retry/call/spend policy;
-- control provider telemetry;
-- treatment provider telemetry;
+- control provider-reported usage record;
+- treatment receipt and provider-reported usage record;
 - output-acceptance result;
-- telemetry reconciliation result;
+- receipt reconciliation result;
 - final classification;
 - every protocol deviation or unresolved limitation.
 
-Supporting screenshots, exported provider telemetry, request identifiers, signed statements, or reviewer-held raw records can be attached when appropriate.
+Supporting screenshots, exported usage records, request identifiers, signed statements, or reviewer-held raw records can be attached when appropriate.
 
 ## Publish a replication report
 
@@ -103,4 +103,4 @@ After the run, use the [structured replication report form](https://github.com/j
 - [`PROVENANCE.md`](PROVENANCE.md) — evidence custody.
 - [`CORRECTIONS.md`](CORRECTIONS.md) — corrections and withdrawals.
 
-The private optimization mechanism is outside the public evidence boundary. The experiment should succeed or fail on observable behavior, provider telemetry, the frozen acceptance contract, and preserved evidence.
+The private optimization mechanism is outside the public evidence boundary. The experiment should succeed or fail on observable behavior, the receipt and provider-reported usage record, the frozen acceptance contract, and preserved evidence.
